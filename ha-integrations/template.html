@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- index.html is generated from template.html by build.py. Edit template.html, not index.html. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Assistant Integrations</title>
+<meta name="description" content="Home Assistant integrations for professional AV gear: HDMI switchers, commercial displays, PTZ cameras and video bars.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Home Assistant integrations</p>
+    <h1>Professional AV gear in Home Assistant</h1>
+    <p class="lede">Custom integrations that control AV equipment over your own network, with no cloud service in between.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#integrations">See the integrations</a>
+      <a class="btn btn-ghost" href="https://github.com/CountParadox">View on GitHub</a>
+    </div>
+    <ul class="facts">
+      <li><strong>{{COUNT}}</strong> integrations</li>
+      <li>Set up from the Home Assistant interface</li>
+      <li>Local control</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#integrations">Integrations</a>
+    <a href="#install">Install</a>
+    <a href="#more">More projects</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="integrations" class="wrap">
+  <h2>Integrations</h2>
+  <p class="section-lede">Each one lists the hardware it has been tested with. Other models may work, but are untested.</p>
+
+  <div class="grid">
+
+{{CARDS}}
+  </div>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li>Press <strong>Add to Home Assistant</strong> on an integration. Your Home Assistant opens its Marketplace and offers to add the repository.</li>
+    <li>Install the integration and restart Home Assistant.</li>
+    <li>Go to <strong>Settings → Devices &amp; services → Add integration</strong> and pick it from the list.</li>
+  </ol>
+  <p class="note">The Marketplace needs Home Assistant 2026.11 or later, and a connected GitHub account to add a custom repository. On earlier versions, add the repository's address in HACS under <strong>Custom repositories</strong>, with type <strong>Integration</strong>. To install by hand, copy the folder inside <code>custom_components</code> into your own <code>config/custom_components</code> folder.</p>
+</section>
+
+<section id="more" class="wrap">
+  <h2>More projects</h2>
+  <div class="list">
+    <div class="row">
+      <div>
+        <h4>Home Assistant apps</h4>
+        <p>Apps (formerly add-ons) that run alongside Home Assistant.</p>
+      </div>
+      <a class="btn btn-small" href="https://github.com/CountParadox/hassio-addons">View apps</a>
+    </div>
+    <div class="row">
+      <div>
+        <h4>Q-SYS plugins</h4>
+        <p>Building control run from a Q-SYS Core.</p>
+      </div>
+      <a class="btn btn-small" href="https://countparadox.github.io/qsys-plugins/">View plugins</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Product names and logos are trademarks of their owners and identify the equipment each integration controls. These projects are not affiliated with or endorsed by those companies.
+  </div>
+</footer>
+
+</body>
+</html>

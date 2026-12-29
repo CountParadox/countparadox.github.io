@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- index.html is generated from template.html by build.py. Edit template.html, not index.html. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Assistant Integrations</title>
+<meta name="description" content="Home Assistant integrations for professional AV gear: HDMI switchers, commercial displays, PTZ cameras and video bars.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Home Assistant integrations</p>
+    <h1>Professional AV gear in Home Assistant</h1>
+    <p class="lede">Custom integrations that control AV equipment over your own network, with no cloud service in between.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#integrations">See the integrations</a>
+      <a class="btn btn-ghost" href="https://github.com/CountParadox">View on GitHub</a>
+    </div>
+    <ul class="facts">
+      <li><strong>4</strong> integrations</li>
+      <li>Set up from the Home Assistant interface</li>
+      <li>Local control</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#integrations">Integrations</a>
+    <a href="#install">Install</a>
+    <a href="#more">More projects</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="integrations" class="wrap">
+  <h2>Integrations</h2>
+  <p class="section-lede">Each one lists the hardware it has been tested with. Other models may work, but are untested.</p>
+
+  <div class="grid">
+
+    <article class="card" id="crestron_hd_md">
+      <div class="card-head">
+        <img src="icons/crestron_hd_md.png" alt="" width="48" height="48">
+        <div>
+          <h3>Crestron HD-MD Switcher</h3>
+          <p class="meta"><span class="ver">v0.1.0</span> <span class="ver">Home Assistant 2025.1+</span></p>
+        </div>
+      </div>
+      <p>Home Assistant integration for Crestron HD-MD series HDMI switchers. It selects which input each output shows, using the switcher&#x27;s built-in web interface over your LAN. No control processor, cloud or extra software is needed.</p>
+      <ul class="caps">
+        <li><strong>Source selection</strong>: one select per output, listing the switcher&#x27;s inputs by the names stored in the switcher, plus <strong>None</strong> to disconnect the output.</li>
+        <li><strong>Output enable</strong>: a switch per output.</li>
+        <li><strong>Signal detection</strong>: a sensor per input (source detected) and per output (display detected).</li>
+        <li><strong>Select input by number</strong> action for automations that should not depend on input names.</li>
+      </ul>
+      <p class="tested"><strong>Tested with:</strong> HD-MD4x2-4K-E (firmware 1.0.0.2162). Other HD-MD switchers with the same style of web interface (<code>aj.html</code>) should work, but are untested. The newer &quot;-4KZ-E&quot; models use a different web interface and are not supported.</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=ha-crestron-hd-md&amp;category=integration">Add to Home Assistant</a>
+        <a class="link" href="https://github.com/CountParadox/ha-crestron-hd-md#readme">Setup guide</a>
+      </div>
+    </article>
+
+    <article class="card" id="lg_signage">
+      <div class="card-head">
+        <img src="icons/lg_signage.png" alt="" width="48" height="48">
+        <div>
+          <h3>LG Signage Display</h3>
+          <p class="meta"><span class="ver">v0.1.0</span> <span class="ver">Home Assistant 2025.1+</span></p>
+        </div>
+      </div>
+      <p>Home Assistant integration for LG commercial and digital signage displays. It uses LG&#x27;s RS-232C command set over the network (TCP port 9761), so it works locally with no cloud and no pairing.</p>
+      <ul class="caps">
+        <li><strong>Media player</strong>: power on/off, input selection, volume and mute.</li>
+        <li><strong>Picture</strong>: backlight, brightness, contrast, color, sharpness, picture mode, aspect ratio, energy saving.</li>
+        <li><strong>Screen off</strong>: blank the panel while the display stays on and reachable.</li>
+        <li><strong>Remote</strong>: send remote-control key presses (menu, arrows, OK, back, ...).</li>
+        <li><strong>Other</strong>: sound mode, remote/key lock, on-screen display, Wake on LAN, internal temperature.</li>
+        <li><strong>Raw command action</strong> for anything else in LG&#x27;s control manual.</li>
+      </ul>
+      <p class="tested"><strong>Tested with:</strong> LG 43SM5KE-BJ (firmware 03.01.70). Other LG signage models use the same command set and should work, but are untested.</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=ha-lg-signage&amp;category=integration">Add to Home Assistant</a>
+        <a class="link" href="https://github.com/CountParadox/ha-lg-signage#readme">Setup guide</a>
+      </div>
+    </article>
+
+    <article class="card" id="panasonic_aw">
+      <div class="card-head">
+        <img src="icons/panasonic_aw.png" alt="" width="48" height="48">
+        <div>
+          <h3>Panasonic AW PTZ Camera</h3>
+          <p class="meta"><span class="ver">v0.2.3</span> <span class="ver">Home Assistant 2025.1+</span></p>
+        </div>
+      </div>
+      <p>Home Assistant integration for Panasonic professional PTZ cameras that speak the AW HTTP protocol (<code>aw_ptz</code> / <code>aw_cam</code>), such as the AW-HE38, AW-HE40, AW-HE42, AW-UE70 and similar. It talks to the camera directly over your LAN. No cloud, no extra software.</p>
+      <ul class="caps">
+        <li><strong>Live view</strong>: JPEG snapshots and the camera&#x27;s RTSP H.264 stream.</li>
+        <li><strong>PTZ control</strong>: continuous pan/tilt/zoom/focus moves with speed, nudge buttons, absolute pan/tilt/zoom positioning, home and stop.</li>
+        <li><strong>Presets</strong>: recall, save and delete presets 1-100.</li>
+        <li><strong>Picture settings</strong>: scene, white balance mode, gain and auto gain, iris and auto iris, focus and autofocus, night mode, noise reduction, colour bars, one-touch autofocus, auto white balance and auto black balance.</li>
+        <li><strong>Other</strong>: power (standby), tally lamp, preset speed, ceiling mount.</li>
+        <li><strong>Raw command action</strong> for anything in the interface specification that has no entity yet.</li>
+      </ul>
+      <p class="tested"><strong>Tested with:</strong> AW-HE38 (firmware 2.1), for status polling, snapshots, the RTSP stream and stop. Other models in the family should work, but are untested.</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=ha-panasonic-aw&amp;category=integration">Add to Home Assistant</a>
+        <a class="link" href="https://github.com/CountParadox/ha-panasonic-aw#readme">Setup guide</a>
+      </div>
+    </article>
+
+    <article class="card" id="poly_studio_snmp">
+      <div class="card-head">
+        <img src="icons/poly_studio_snmp.png" alt="" width="48" height="48">
+        <div>
+          <h3>Poly Studio Video Bar</h3>
+          <p class="meta"><span class="ver">v0.3.2</span> <span class="ver">Home Assistant 2024.11+</span></p>
+        </div>
+      </div>
+      <p>Home Assistant integration for Poly Studio video bars. It monitors the bar over SNMP v2c and, if you give it the device&#x27;s admin login, controls it through the Poly VideoOS REST API. Local polling, no cloud, no extra Python packages.</p>
+      <ul class="caps">
+        <li><strong>Call monitoring</strong>: in call, sending content, far site, latency, jitter, packet loss, video rate and resolution.</li>
+        <li><strong>Device health</strong>: status of the hardware, SIP registration, camera, microphone and network interface.</li>
+        <li><strong>Call control</strong> (admin login needed): dial, answer, end call, join a meeting and send DTMF.</li>
+        <li><strong>Room controls</strong> (admin login needed): microphone and camera mute, volume, camera presets, digital signage and reboot.</li>
+        <li><strong>Calendar and snapshots</strong> (admin login needed): the bar&#x27;s meetings and still images from its camera.</li>
+      </ul>
+      <p class="tested"><strong>Tested with:</strong> Studio X70 (software 4.2.2), for SNMP monitoring, mute, volume and end call. Dial, answer, DTMF, presets, calendar, signage and snapshots have not yet been tested against real hardware.</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=poly-studio-snmp&amp;category=integration">Add to Home Assistant</a>
+        <a class="link" href="https://github.com/CountParadox/poly-studio-snmp#readme">Setup guide</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li>Press <strong>Add to Home Assistant</strong> on an integration. Your Home Assistant opens its Marketplace and offers to add the repository.</li>
+    <li>Install the integration and restart Home Assistant.</li>
+    <li>Go to <strong>Settings → Devices &amp; services → Add integration</strong> and pick it from the list.</li>
+  </ol>
+  <p class="note">The Marketplace needs Home Assistant 2026.11 or later, and a connected GitHub account to add a custom repository. On earlier versions, add the repository's address in HACS under <strong>Custom repositories</strong>, with type <strong>Integration</strong>. To install by hand, copy the folder inside <code>custom_components</code> into your own <code>config/custom_components</code> folder.</p>
+</section>
+
+<section id="more" class="wrap">
+  <h2>More projects</h2>
+  <div class="list">
+    <div class="row">
+      <div>
+        <h4>Home Assistant apps</h4>
+        <p>Apps (formerly add-ons) that run alongside Home Assistant.</p>
+      </div>
+      <a class="btn btn-small" href="https://github.com/CountParadox/hassio-addons">View apps</a>
+    </div>
+    <div class="row">
+      <div>
+        <h4>Q-SYS plugins</h4>
+        <p>Building control run from a Q-SYS Core.</p>
+      </div>
+      <a class="btn btn-small" href="https://countparadox.github.io/qsys-plugins/">View plugins</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Product names and logos are trademarks of their owners and identify the equipment each integration controls. These projects are not affiliated with or endorsed by those companies.
+  </div>
+</footer>
+
+</body>
+</html>
