@@ -1,0 +1,51 @@
+name: Update the integrations page
+
+on:
+  schedule:
+    - cron: "23 17 * * *"
+  push:
+    branches: [master]
+    paths:
+      - "ha-integrations/**"
+      - ".github/workflows/ha-integrations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: ha-integrations
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the page
+        run: python3 ha-integrations/build.py
+
+      - name: Commit and publish if it changed
+        run: |
+          git add ha-integrations
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the integrations page"
+          git push
+          # Commits made with the workflow token don't start a Pages build by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      # GitHub switches off scheduled workflows after 60 days without a commit.
+      - name: Keep the daily schedule on
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/ha-integrations.yml/enable"
