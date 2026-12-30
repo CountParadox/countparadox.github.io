@@ -70,7 +70,7 @@
         <img src="icons/lg_signage.png" alt="" width="48" height="48">
         <div>
           <h3>LG Signage Display</h3>
-          <p class="meta"><span class="ver">v0.2.0</span> <span class="ver">Home Assistant 2025.1+</span></p>
+          <p class="meta"><span class="ver">v0.3.0</span> <span class="ver">Home Assistant 2025.1+</span></p>
         </div>
       </div>
       <p>Home Assistant integration for LG commercial and digital signage displays. It uses LG&#x27;s RS-232C command set over the network (TCP port 9761), so it works locally with no cloud and no pairing.</p>
@@ -80,10 +80,11 @@
         <li><strong>Screen off</strong>: blank the panel while the display stays on and reachable.</li>
         <li><strong>Remote</strong>: send remote-control key presses (menu, arrows, OK, back, ...).</li>
         <li><strong>Other</strong>: sound mode, remote/key lock, on-screen display, Wake on LAN, internal temperature.</li>
-        <li><strong>Set channel action</strong> for displays with a built-in TV tuner.</li>
+        <li><strong>TV channels</strong> on displays with a tuner: tune directly to a channel number (LCN), pick from a list of scanned channels, channel up and down.</li>
+        <li><strong>Input and channel scan</strong> for commercial TVs, which cannot list them.</li>
         <li><strong>Raw command action</strong> for anything else in LG&#x27;s control manual.</li>
       </ul>
-      <p class="tested"><strong>Tested with:</strong> LG 43SM5KE-BJ (firmware 03.01.70). Other LG signage models use the same command set and should work, but are untested.</p>
+      <p class="tested"><strong>Tested with:</strong> LG 43SM5KE-BJ signage display (firmware 03.01.70) and LG UU640C commercial TV (firmware 02.70.73). Other LG signage displays and commercial TVs with the same command set, such as the UR640 series, should work, but are untested.</p>
       <div class="card-actions">
         <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=ha-lg-signage&amp;category=integration">Add to Home Assistant</a>
         <a class="link" href="https://github.com/CountParadox/ha-lg-signage#readme">Setup guide</a>
