@@ -20,7 +20,7 @@
       <a class="btn btn-ghost" href="https://github.com/CountParadox">View on GitHub</a>
     </div>
     <ul class="facts">
-      <li><strong>4</strong> integrations</li>
+      <li><strong>5</strong> integrations</li>
       <li>Set up from the Home Assistant interface</li>
       <li>Local control</li>
     </ul>
@@ -135,6 +135,32 @@
       <div class="card-actions">
         <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=poly-studio-snmp&amp;category=integration">Add to Home Assistant</a>
         <a class="link" href="https://github.com/CountParadox/poly-studio-snmp#readme">Setup guide</a>
+      </div>
+    </article>
+
+    <article class="card" id="samsung_signage">
+      <div class="card-head">
+        <img src="icons/samsung_signage.png" alt="" width="48" height="48">
+        <div>
+          <h3>Samsung Signage Display</h3>
+          <p class="meta"><span class="ver">v0.1.0</span> <span class="ver">Home Assistant 2025.1+</span></p>
+        </div>
+      </div>
+      <p>Home Assistant integration for Samsung commercial and digital signage displays. It uses Samsung&#x27;s MDC (Multiple Display Control) protocol over the network (TCP port 1515), so it works locally with no cloud and no pairing.</p>
+      <ul class="caps">
+        <li><strong>Media player</strong>: power on/off, input selection, volume and mute.</li>
+        <li><strong>Picture</strong>: backlight, brightness, contrast, sharpness, color, tint, color temperature, color tone, picture mode, aspect ratio, energy saving.</li>
+        <li><strong>Screen off</strong>: blank the panel while the display stays on.</li>
+        <li><strong>Remote</strong>: send remote-control key presses (menu, arrows, enter, return, ...).</li>
+        <li><strong>Status</strong>: picture signal, hardware faults, internal temperature, panel on time.</li>
+        <li><strong>Other</strong>: remote/key lock, on-screen display, automatic power on, network standby, restart.</li>
+        <li><strong>Scan</strong> for the inputs and picture modes that the display has.</li>
+        <li><strong>Raw command action</strong> for anything else in the MDC protocol.</li>
+      </ul>
+      <p class="tested"><strong>Tested with:</strong> Samsung DM48E (firmware 1020.6). Other Samsung signage displays that speak MDC over the network should work, but are untested. Home TVs do not speak MDC; use Home Assistant&#x27;s own Samsung TV integration for those.</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&amp;repository=ha-samsung-signage&amp;category=integration">Add to Home Assistant</a>
+        <a class="link" href="https://github.com/CountParadox/ha-samsung-signage#readme">Setup guide</a>
       </div>
     </article>
 
