@@ -4,7 +4,7 @@ Source of <https://countparadox.github.io/ha-integrations/>.
 
 ## Adding an integration
 
-Nothing needs editing here. The page is rebuilt every day from the public
+Nothing needs editing here. The page is checked every hour against the public
 repositories on this account, and a new integration appears by itself when its
 repository:
 

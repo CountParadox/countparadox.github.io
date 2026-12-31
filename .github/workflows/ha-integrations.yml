@@ -2,7 +2,7 @@ name: Update the integrations page
 
 on:
   schedule:
-    - cron: "23 17 * * *"
+    - cron: "23 * * * *"
   push:
     branches: [master]
     paths:
@@ -46,6 +46,6 @@ jobs:
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
       # GitHub switches off scheduled workflows after 60 days without a commit.
-      - name: Keep the daily schedule on
+      - name: Keep the schedule on
         if: github.event_name == 'schedule'
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/ha-integrations.yml/enable"
